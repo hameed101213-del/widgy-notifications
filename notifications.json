@@ -1,0 +1,9 @@
+{
+  "notifications": [
+    {
+      "title": "Widgy Connected",
+      "message": "GitHub JSON is working",
+      "time": "6:15 PM"
+    }
+  ]
+}
