@@ -126,6 +126,14 @@ def main():
     temporary = output.with_suffix(".json.tmp")
     temporary.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
     temporary.replace(output)
+    # Publish individual department JSON feeds alongside the combined feed.
+    feed_dir = Path("feeds")
+    feed_dir.mkdir(exist_ok=True)
+    for name in sources:
+        department = feed_dir / f"{name.lower()}.json"
+        temp = department.with_suffix(".json.tmp")
+        temp.write_text(json.dumps({name: data[name]}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        temp.replace(department)
     print("7S PRO updates generated")
 
 
